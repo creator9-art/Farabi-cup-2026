@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: debate-judging
+    runtime: node
+    plan: starter
+    buildCommand: echo "no build"
+    startCommand: node server.js
+    envVars:
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DATA_DIR
+        value: /data
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1
